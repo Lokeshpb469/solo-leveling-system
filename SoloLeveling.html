@@ -1,0 +1,2450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Solo Leveling System V2</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+    margin: 0;
+    min-height: 100vh;
+
+    background:
+        radial-gradient(circle at top,
+        rgba(0, 245, 255, 0.15),
+        transparent 30%),
+
+        radial-gradient(circle at bottom,
+        rgba(106, 92, 255, 0.15),
+        transparent 30%),
+
+        #050816;
+
+    color: white;
+
+    font-family: 'Segoe UI', sans-serif;
+}
+
+    .app {
+      width: 92%;
+      max-width: 1250px;
+      margin: auto;
+      padding: 28px 0;
+    }
+
+    .hero, .card {
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(0, 245, 255, 0.18);
+  border-radius: 24px;
+  backdrop-filter: blur(18px);
+  box-shadow: 0 0 30px rgba(0, 245, 255, 0.10);
+}
+
+    .hero {
+      padding: 32px;
+      margin-bottom: 24px;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    h1 {
+      font-size: clamp(32px, 5vw, 54px);
+      margin: 0;
+    }
+
+    p {
+      color: #cbd5e1;
+      line-height: 1.6;
+    }
+
+    .rank-badge {
+  padding: 18px 28px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #00f5ff, #6a5cff, #9b59ff);
+  box-shadow: 0 0 40px rgba(0, 245, 255, 0.55);
+  text-align: center;
+}
+
+    .rank-badge span {
+      display: block;
+      color: #bfdbfe;
+      font-size: 13px;
+    }
+
+    .rank-badge strong {
+      font-size: 32px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .stat {
+
+  background:
+      rgba(2,6,23,0.55);
+
+  border:
+      1px solid rgba(56,189,248,0.18);
+
+  padding: 18px;
+
+  border-radius: 18px;
+
+  transition: 0.3s ease;
+}
+
+    .stat small {
+      color: #94a3b8;
+    }
+
+    .stat h3 {
+      margin: 8px 0 0;
+      font-size: 27px;
+    }
+
+    .stat:hover {
+
+  transform: translateY(-4px);
+
+  box-shadow:
+      0 0 20px rgba(56,189,248,0.18);
+}
+
+    .xp-bar {
+      height: 18px;
+      background: rgba(2,6,23,0.7);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(96,165,250,0.22);
+      margin-top: 18px;
+    }
+
+    .xp-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #00f5ff, #6a5cff, #9b59ff);
+  box-shadow: 0 0 25px rgba(0, 245, 255, 0.9);
+  transition: width 0.8s ease;
+}
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 22px;
+    }
+
+    .card {
+      padding: 22px;
+      margin-bottom: 22px;
+    }
+
+    .card h2 {
+      margin-top: 0;
+    }
+
+    .quest {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding: 15px;
+      border-radius: 18px;
+      margin: 12px 0;
+      background: rgba(2,6,23,0.55);
+      border: 1px solid rgba(148,163,184,0.14);
+    }
+
+    .quest.done {
+      opacity: 0.55;
+      border-color: rgba(34,197,94,0.5);
+    }
+
+    .quest-title {
+      font-weight: 700;
+    }
+
+    .quest-meta {
+      color: #94a3b8;
+      font-size: 13px;
+      margin-top: 4px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      border-radius: 13px;
+      padding: 10px 14px;
+      color: white;
+      cursor: pointer;
+      font-weight: 700;
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      box-shadow: 0 8px 22px rgba(37,99,235,0.25);
+    }
+
+    button:hover {
+      filter: brightness(1.13);
+    }
+
+    .danger {
+      background: linear-gradient(135deg, #dc2626, #991b1b);
+    }
+
+    .success {
+      background: linear-gradient(135deg, #16a34a, #15803d);
+    }
+
+    .small-btn {
+      padding: 8px 10px;
+      font-size: 12px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 13px;
+      border-radius: 14px;
+      border: 1px solid rgba(148,163,184,0.18);
+      background: rgba(2,6,23,0.62);
+      color: white;
+      outline: none;
+      margin-bottom: 12px;
+    }
+
+    textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    label {
+      color: #cbd5e1;
+      font-weight: 600;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .history-item {
+      background: rgba(2,6,23,0.55);
+      border-left: 4px solid #38bdf8;
+      padding: 12px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      color: #cbd5e1;
+      font-size: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .quest {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .buttons, button {
+        width: 100%;
+      }
+
+      .card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 35px rgba(0, 245, 255, 0.25);
+}
+
+h1 {
+  text-shadow: 0 0 25px rgba(0, 245, 255, 0.55);
+}
+
+button {
+  transition: 0.25s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.18);
+}
+    }
+
+.rank-e { background: linear-gradient(135deg, #64748b, #334155); }
+.rank-d { background: linear-gradient(135deg, #22c55e, #15803d); }
+.rank-c { background: linear-gradient(135deg, #38bdf8, #2563eb); }
+.rank-b { background: linear-gradient(135deg, #a855f7, #7c3aed); }
+.rank-a { background: linear-gradient(135deg, #f59e0b, #ea580c); }
+.rank-s { background: linear-gradient(135deg, #ef4444, #991b1b); }
+.rank-ss { background: linear-gradient(135deg, #facc15, #f97316); }
+.rank-monarch { background: linear-gradient(135deg, #020617, #9333ea, #38bdf8); }
+
+
+    #bossHpBar {
+  background: linear-gradient(90deg, #ef4444, #f97316, #facc15);
+  box-shadow: 0 0 25px rgba(239, 68, 68, 0.8);
+  transition: width 0.8s ease;
+}
+
+#bossName {
+  color: #f8fafc;
+  text-shadow: 0 0 18px rgba(248, 113, 113, 0.7);
+}
+
+.card:has(#bossName) {
+  border-color: rgba(239, 68, 68, 0.35);
+  box-shadow: 0 0 30px rgba(239, 68, 68, 0.13);
+}
+
+.quest:hover,
+.skill-card:hover,
+.shop-item:hover,
+.inventory-item:hover,
+.achievement:hover {
+  transform: translateY(-3px);
+  border-color: rgba(56, 189, 248, 0.55);
+  box-shadow: 0 0 22px rgba(56, 189, 248, 0.18);
+}
+
+.achievement-popup {
+
+    position: fixed;
+
+    top: 50%;
+    left: 50%;
+
+    transform:
+        translate(-50%, -50%)
+        scale(0.8);
+
+    background:
+        rgba(2,6,23,0.95);
+
+    border:
+        2px solid #facc15;
+
+    padding: 30px;
+
+    border-radius: 20px;
+
+    text-align: center;
+
+    z-index: 9999;
+
+    display: none;
+
+    box-shadow:
+        0 0 40px rgba(250,204,21,0.8);
+}
+
+.achievement-popup.show {
+
+    display: block;
+
+    animation:
+        achievementAnimation 1.5s ease;
+}
+
+@keyframes achievementAnimation {
+
+    0% {
+        opacity: 0;
+        transform:
+            translate(-50%, -50%)
+            scale(0.5);
+    }
+
+    50% {
+        opacity: 1;
+        transform:
+            translate(-50%, -50%)
+            scale(1.1);
+    }
+
+    100% {
+        opacity: 1;
+        transform:
+            translate(-50%, -50%)
+            scale(1);
+    }
+}
+
+.xp-popup {
+
+    position: fixed;
+
+    left: 50%;
+    bottom: 120px;
+
+    transform: translateX(-50%);
+
+    color: #00f5ff;
+
+    font-size: 32px;
+
+    font-weight: bold;
+
+    display: none;
+
+    z-index: 9999;
+
+    text-shadow:
+        0 0 20px #00f5ff;
+}
+
+.xp-popup.show {
+
+    display: block;
+
+    animation:
+        floatXp 1.5s ease;
+}
+
+@keyframes floatXp {
+
+    0% {
+        opacity: 0;
+        transform:
+            translateX(-50%)
+            translateY(0);
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform:
+            translateX(-50%)
+            translateY(-120px);
+    }
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.hero {
+  grid-column: span 3;
+}
+
+@media(max-width:1100px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    grid-column: span 1;
+  }
+}
+
+.dashboard-grid .card {
+  height: 100%;
+}
+
+#questList,
+#historyList,
+#dailySummaryList {
+  max-height: 350px;
+  overflow-y: auto;
+}
+
+.hero {
+  grid-column: span 3;
+  min-height: 260px;
+}
+
+.boss-card {
+  grid-column: span 2;
+}
+
+#xpChart {
+  width: 100%;
+  height: 250px;
+  background:
+      linear-gradient(
+          180deg,
+          rgba(15,23,42,0.8),
+          rgba(2,6,23,0.9)
+      );
+
+  border-radius: 18px;
+
+  border: 1px solid rgba(56,189,248,0.25);
+
+  padding: 16px;
+
+  box-shadow:
+      inset 0 0 25px rgba(56,189,248,0.08);
+}
+
+.heat-day:hover {
+
+  transform: scale(1.08);
+
+  box-shadow:
+      0 0 15px rgba(56,189,248,0.3);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(2,6,23,0.6);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #38bdf8;
+  border-radius: 999px;
+}
+
+#rankProgressBar {
+  background:
+      linear-gradient(
+          90deg,
+          #00f5ff,
+          #6a5cff,
+          #9b59ff
+      );
+
+  box-shadow:
+      0 0 25px rgba(0,245,255,0.7);
+}
+
+#currentGoal {
+  color: #00f5ff;
+  text-shadow:
+      0 0 12px rgba(0,245,255,0.6);
+}
+
+#weeklyMissionList li {
+  margin: 12px 0;
+  color: #cbd5e1;
+}
+
+#skillRadarChart {
+  width: 100%;
+  height: 260px;
+  background: rgba(2,6,23,0.45);
+  border-radius: 18px;
+  border: 1px solid rgba(56,189,248,0.22);
+  padding: 12px;
+}
+  </style>
+</head>
+
+<body>
+  <main class="app">
+    <section class="card" id="authSection">
+  <h2>🔐 Login / Register</h2>
+
+  <h3>Register</h3>
+  <input id="registerName" placeholder="Name">
+  <input id="registerEmail" placeholder="Email">
+  <input id="registerPassword" type="password" placeholder="Password">
+  <button onclick="registerUser()">Register</button>
+
+  <hr>
+
+  <h3>Login</h3>
+  <input id="loginEmail" placeholder="Email">
+  <input id="loginPassword" type="password" placeholder="Password">
+  <button onclick="loginUser()">Login</button>
+
+  <br><br>
+  <button class="danger" onclick="logoutUser()">Logout</button>
+</section>
+
+<div id="dashboardSection" style="display:none;">
+  <div class="dashboard-grid">
+    <section class="hero">
+      <div class="hero-top">
+        <div>
+          <h1>⚔ Solo Leveling System V2</h1>
+          <p>
+            Your personal life RPG system. Complete quests, gain XP, level up, and track your discipline daily.
+          </p>
+        </div>
+
+        <div class="rank-badge">
+          <span>Current Rank</span>
+          <strong id="rank">E</strong>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <small>Level</small>
+          <h3 id="level">1</h3>
+        </div>
+        <div class="stat">
+          <small>Total XP</small>
+          <h3 id="totalXp">0</h3>
+        </div>
+        <div class="stat">
+          <small>Today XP</small>
+          <h3 id="todayXp">0</h3>
+        </div>
+        <div class="stat">
+          <small>Completed Today</small>
+          <h3 id="completedCount">0</h3>
+        </div>
+      </div>
+
+      <div class="xp-bar">
+        <div class="xp-fill" id="xpFill"></div>
+      </div>
+    </section>
+
+    
+
+    <section class="card">
+  <h2>🧍 Hunter Profile</h2>
+
+  <p><strong>Name:</strong> <span id="hunterName">Lokesh</span></p>
+
+  <p><strong>Rank:</strong> <span id="hunterRank">E</span></p>
+
+  <p><strong>Level:</strong> <span id="hunterLevel">1</span></p>
+
+  <p><strong>Title:</strong> <span id="hunterTitle">E-Class Hunter</span></p>
+
+  <p><strong>Total XP:</strong> <span id="hunterXp">0</span></p>
+</section>
+
+
+<section class="card">
+  <h2>🔥 Hunter Streak</h2>
+
+  <h3 id="currentStreak">0 Days</h3>
+
+  <p>Keep completing quests every day.</p>
+</section>
+
+<section class="card">
+  <h2>⚡ Rank Progress</h2>
+
+  <p>
+    Current Rank:
+    <strong id="currentRankCard">E</strong>
+  </p>
+
+  <p>
+    Next Rank:
+    <strong id="nextRankCard">D</strong>
+  </p>
+
+  <div class="xp-bar">
+    <div class="xp-fill" id="rankProgressBar"></div>
+  </div>
+
+  <p id="rankProgressText">
+    0%
+  </p>
+</section>
+
+<section class="card">
+  <h2>🎯 Current Goal</h2>
+
+  <h3 id="currentGoal">
+    Become Product Based Company Developer
+  </h3>
+
+  <p>
+    Main mission currently being pursued.
+  </p>
+</section>
+
+<section class="card">
+  <h2>📅 Weekly Mission</h2>
+
+  <ul id="weeklyMissionList">
+    <li>Complete 5 Java sessions</li>
+    <li>Solve 20 DSA problems</li>
+    <li>Workout 5 days</li>
+    <li>No Reels for 7 days</li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2>🚀 Goal Progress</h2>
+
+  <div class="xp-bar">
+    <div
+      class="xp-fill"
+      id="goalProgressBar"
+      style="width:0%">
+    </div>
+  </div>
+
+  <p id="goalProgressText">
+    0%
+  </p>
+</section>
+
+<section class="card">
+  <h2>🕸 Skill Radar</h2>
+
+  <canvas id="skillRadarChart" height="260"></canvas>
+</section>
+
+    <section class="card">
+  <h2>📊 Analytics Dashboard</h2>
+
+  <div class="stats">
+    <div class="stat">
+      <small>Weekly XP</small>
+      <h3 id="weeklyXp">0</h3>
+    </div>
+
+    <div class="stat">
+      <small>Total Actions</small>
+      <h3 id="totalActions">0</h3>
+    </div>
+
+    <div class="stat">
+      <small>Penalties</small>
+      <h3 id="penaltyCount">0</h3>
+    </div>
+
+    <div class="stat">
+      <small>Completion Rate</small>
+      <h3 id="completionRate">0%</h3>
+    </div>
+  </div>
+
+  <h3>Best Day</h3>
+  <p id="bestDay">No data yet</p>
+</section>
+
+<section class="card">
+  <h2>📈 XP Chart</h2>
+  <canvas id="xpChart" height="120"></canvas>
+</section>
+
+<section class="card">
+  <h2>🗓 Calendar Heatmap</h2>
+  <div id="heatmap"></div>
+</section>
+    
+   <section class="card boss-card">
+  <h2>🐉 Custom Boss System</h2>
+
+  <label>Boss Name</label>
+  <input id="newBossName" placeholder="Example: Product Based Company Developer" />
+
+  <label>Boss Max HP</label>
+  <input id="newBossHp" type="number" placeholder="Example: 15000" />
+
+  <label>Reward XP</label>
+  <input id="newBossReward" type="number" placeholder="Example: 2000" />
+
+  <button onclick="createBoss()">Start New Boss</button>
+
+  <hr>
+
+  <h3 id="bossName">No Boss Selected</h3>
+  <p>Boss HP: <span id="bossHp">0</span> / <span id="bossMaxHp">0</span></p>
+
+  <div class="xp-bar">
+    <div class="xp-fill" id="bossHpBar"></div>
+  </div>
+
+  <br>
+
+  <button onclick="attackBoss(150, 'Java Training')">Java Attack -150 HP</button>
+<button onclick="attackBoss(120, 'DSA Practice')">DSA Attack -120 HP</button>
+<button onclick="attackBoss(200, 'Project Work')">Project Attack -200 HP</button>
+<button onclick="attackBoss(250, 'Mock Interview')">Mock Interview -250 HP</button>
+
+  <br><br>
+
+  <button class="danger" onclick="healBoss(300, 'Watched Reels')">Reels Penalty +300 HP</button>
+  <button class="danger" onclick="healBoss(250, 'Skipped Study')">Skipped Study +250 HP</button>
+</section>
+
+<section class="card">
+  <h2>🏆 Defeated Bosses</h2>
+  <div id="defeatedBossList"></div>
+</section>
+    <section class="card">
+  <h2>🌌 Skill Tree</h2>
+  <div class="skill-grid">
+    <div class="skill-card">
+      <h3>☕ Java</h3>
+      <p>Level <span id="javaLevel">1</span></p>
+      <button onclick="addSkillXp('java', 50)">Train +50 XP</button>
+    </div>
+
+    <div class="skill-card">
+      <h3>🧠 DSA</h3>
+      <p>Level <span id="dsaLevel">1</span></p>
+      <button onclick="addSkillXp('dsa', 40)">Train +40 XP</button>
+    </div>
+
+    <div class="skill-card">
+      <h3>💪 Fitness</h3>
+      <p>Level <span id="fitnessLevel">1</span></p>
+      <button onclick="addSkillXp('fitness', 40)">Train +40 XP</button>
+    </div>
+
+    <div class="skill-card">
+      <h3>💰 Money</h3>
+      <p>Level <span id="moneyLevel">1</span></p>
+      <button onclick="addSkillXp('money', 30)">Train +30 XP</button>
+    </div>
+
+    <div class="skill-card">
+      <h3>🛡 Discipline</h3>
+      <p>Level <span id="disciplineLevel">1</span></p>
+      <button onclick="addSkillXp('discipline', 30)">Train +30 XP</button>
+    </div>
+
+    <div class="skill-card">
+      <h3>🎤 Communication</h3>
+      <p>Level <span id="communicationLevel">1</span></p>
+      <button onclick="addSkillXp('communication', 25)">Train +25 XP</button>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>🏅 Achievements & Titles</h2>
+
+  <h3>Current Title: <span id="currentTitle">E-Class Hunter</span></h3>
+
+  <div id="achievementList"></div>
+</section>
+
+<section class="card">
+  <h2>🛒 Rewards Shop</h2>
+
+  <label>Reward Name</label>
+  <input id="rewardName" placeholder="Example: Movie Night" />
+
+  <label>Cost XP</label>
+  <input id="rewardCost" type="number" placeholder="Example: 500" />
+
+  <button onclick="addReward()">Add Reward</button>
+
+  <div id="shopList"></div>
+</section>
+
+<section class="card">
+  <h2>🎒 Inventory</h2>
+  <div id="inventoryList"></div>
+</section>
+
+<section class="card">
+  <h2>📅 Daily Summary History</h2>
+  <div id="dailySummaryList"></div>
+</section>
+
+<section>
+        <div class="card">
+          <h2>🔥 Today’s Quests</h2>
+          <div id="questList"></div>
+        </div>
+
+        <div class="card">
+          <h2>📜 History Log</h2>
+          <div id="historyList"></div>
+        </div>
+      </section>
+
+      <aside>
+        <div class="card">
+          <h2>➕ Add Custom Quest</h2>
+
+          <label>Quest Name</label>
+          <input id="questName" placeholder="Example: Revise Spring Security" />
+
+          <label>XP</label>
+          <input id="questXp" type="number" placeholder="Example: 50" />
+
+          <label>Quest Type</label>
+          <select id="questType">
+            <option value="main">Main Quest</option>
+            <option value="side">Side Quest</option>
+            <option value="penalty">Penalty</option>
+          </select>
+
+          <button onclick="addQuest()">Add Quest</button>
+        </div>
+
+        <div class="card">
+          <h2>📘 Daily Journal</h2>
+
+          <label>Today’s Wins</label>
+          <textarea id="wins" placeholder="What did you win today?"></textarea>
+
+          <label>Lessons Learned</label>
+          <textarea id="lessons" placeholder="What did you learn today?"></textarea>
+
+          <button onclick="saveJournal()">Save Journal</button>
+        </div>
+
+        <div class="card">
+  <h2>⚙ System Controls</h2>
+
+  <button onclick="resetToday()">Reset Today</button>
+
+  <br><br>
+
+  <button class="danger" onclick="resetAll()">
+    Reset Everything
+  </button>
+
+  <br><br>
+
+  <button class="danger" onclick="logoutUser()">
+    🚪 Logout
+  </button>
+</div>
+      </aside>
+
+</div><!-- dashboard-grid -->
+</div>
+
+  </main>
+
+  
+
+  <script>
+    async function loadDashboard() {
+
+    const token = localStorage.getItem("token");
+    const userId = localStorage.getItem("userId");
+
+    const response = await fetch(
+        `http://localhost:8080/dashboard/${userId}`,
+        {
+            headers: {
+                Authorization: `Bearer ${token}`
+            }
+        }
+    );
+
+    const result = await response.json();
+
+    const dashboard = result.data;
+
+    document.getElementById("totalXp").innerText =
+        dashboard.totalXp;
+
+    document.getElementById("todayXp").innerText =
+        dashboard.todayXp;
+
+    document.getElementById("level").innerText =
+        dashboard.levelNo;
+
+    document.getElementById("rank").innerText =
+        dashboard.rankName;
+
+    document.getElementById("completedCount").innerText =
+        dashboard.completedQuests;
+
+    document.getElementById("xpFill").style.width =
+        ((dashboard.totalXp % 500) / 500) * 100 + "%";
+}
+
+    let quests = JSON.parse(localStorage.getItem("quests")) || [
+      { id: 1, name: "Java Development", xp: 50, type: "main", completed: false },
+      { id: 2, name: "DSA Practice", xp: 40, type: "main", completed: false },
+      { id: 3, name: "Workout", xp: 40, type: "main", completed: false },
+      { id: 4, name: "No Reels / Shorts", xp: 30, type: "main", completed: false },
+      { id: 5, name: "Wake Early", xp: 10, type: "side", completed: false },
+      { id: 6, name: "Meditation", xp: 15, type: "side", completed: false },
+      { id: 7, name: "Read 10 Pages", xp: 20, type: "side", completed: false },
+      { id: 8, name: "Watched Reels", xp: 50, type: "penalty", completed: false },
+      { id: 9, name: "Skipped Study", xp: 40, type: "penalty", completed: false },
+      { id: 10, name: "Skipped Workout", xp: 40, type: "penalty", completed: false }
+    ];
+
+    let history = JSON.parse(localStorage.getItem("history")) || [];
+
+    document.getElementById("wins").value = localStorage.getItem("wins") || "";
+    document.getElementById("lessons").value = localStorage.getItem("lessons") || "";
+
+     let achievementData = null;
+
+    // function calculateLevel() {
+    //   return Math.floor(totalXp / 500) + 1;
+    // }
+
+    // function calculateRank() {
+    //   if (totalXp >= 50000) return "Monarch";
+    //   if (totalXp >= 30000) return "SS";
+    //   if (totalXp >= 15000) return "S";
+    //   if (totalXp >= 7000) return "A";
+    //   if (totalXp >= 3500) return "B";
+    //   if (totalXp >= 1500) return "C";
+    //   if (totalXp >= 500) return "D";
+    //   return "E";
+    // }
+
+    // function saveData() {
+    //   localStorage.setItem("totalXp", totalXp);
+    //   localStorage.setItem("todayXp", todayXp);
+    //   localStorage.setItem("quests", JSON.stringify(quests));
+    //   localStorage.setItem("history", JSON.stringify(history));
+    // }
+
+    function renderQuests() {
+      const questList = document.getElementById("questList");
+      questList.innerHTML = "";
+
+      quests.forEach(quest => {
+        const div = document.createElement("div");
+        div.className = "quest";
+        if (quest.completed) div.classList.add("done");
+
+        let typeLabel = "";
+        if (quest.type === "main") typeLabel = "🔥 Main Quest";
+        if (quest.type === "side") typeLabel = "⚡ Side Quest";
+        if (quest.type === "penalty") typeLabel = "☠ Penalty";
+
+        div.innerHTML = `
+          <div>
+            <div class="quest-title">${quest.name}</div>
+            <div class="quest-meta">${typeLabel} • ${quest.type === "penalty" ? "-" : "+"}${quest.xp} XP</div>
+          </div>
+
+          <div class="buttons">
+            ${
+              quest.completed
+              ? `<button class="success small-btn" disabled>Done</button>`
+              : `<button class="small-btn" onclick="completeQuest(${quest.id})">
+                  ${quest.type === "penalty" ? "Apply" : "Complete"}
+                </button>`
+            }
+            <button class="danger small-btn" onclick="deleteQuest(${quest.id})">Delete</button>
+          </div>
+        `;
+
+        questList.appendChild(div);
+      });
+    }
+
+    
+   function renderHistory() {
+  const historyList = document.getElementById("historyList");
+  historyList.innerHTML = "";
+
+  if (!history || history.length === 0) {
+    historyList.innerHTML = "<p>No history yet.</p>";
+    return;
+  }
+
+  history.forEach(item => {
+    const div = document.createElement("div");
+    div.className = "history-item";
+
+    div.innerHTML = `
+      <strong>${item.action}</strong><br>
+      ${item.name} | ${item.xpText} XP<br>
+      <small>${item.createdAt}</small>
+    `;
+
+    historyList.appendChild(div);
+  });
+}
+
+function getSkillLevel(skillXp) {
+  return Math.floor(skillXp / 300) + 1;
+}
+
+function renderSkills() {
+  const skillMap = {};
+
+  skills.forEach(skill => {
+    skillMap[skill.name.toLowerCase()] = skill;
+  });
+
+  document.getElementById("javaLevel").innerText =
+    skillMap.java ? skillMap.java.levelNo : 1;
+
+  document.getElementById("dsaLevel").innerText =
+    skillMap.dsa ? skillMap.dsa.levelNo : 1;
+
+  document.getElementById("fitnessLevel").innerText =
+    skillMap.fitness ? skillMap.fitness.levelNo : 1;
+
+  document.getElementById("moneyLevel").innerText =
+    skillMap.money ? skillMap.money.levelNo : 1;
+
+  document.getElementById("disciplineLevel").innerText =
+    skillMap.discipline ? skillMap.discipline.levelNo : 1;
+
+  document.getElementById("communicationLevel").innerText =
+    skillMap.communication ? skillMap.communication.levelNo : 1;
+}
+
+let boss =  null;
+let defeatedBosses = JSON.parse(localStorage.getItem("defeatedBosses")) || [];
+
+async function createBoss() {
+
+    const token = localStorage.getItem("token");
+    const userId = localStorage.getItem("userId");
+
+    const name =
+        document.getElementById("newBossName").value.trim();
+
+    const maxHp =
+        Number(document.getElementById("newBossHp").value);
+
+    const rewardXp =
+        Number(document.getElementById("newBossReward").value);
+
+    if (!name || maxHp <= 0 || rewardXp <= 0) {
+        alert("Enter valid boss details");
+        return;
+    }
+
+    const response = await fetch(
+        "http://localhost:8080/boss",
+        {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${token}`
+            },
+            body: JSON.stringify({
+                userId: Number(userId),
+                name: name,
+                maxHp: maxHp,
+                rewardXp: rewardXp
+            })
+        }
+    );
+
+    if (!response.ok) {
+        const errorText = await response.text();
+        alert("Boss creation failed: " + errorText);
+        return;
+    }
+
+    const result = await response.json();
+
+    alert(result.message);
+
+    document.getElementById("newBossName").value = "";
+    document.getElementById("newBossHp").value = "";
+    document.getElementById("newBossReward").value = "";
+
+    await loadBossFromBackend();
+    await loadHistoryFromBackend();
+}
+
+function calculateStreak() {
+
+    const summaries =
+        dailySummaries || [];
+
+    document.getElementById("currentStreak")
+        .innerText =
+            summaries.length + " Days";
+}
+
+function renderBoss() {
+  if (!boss) {
+    document.getElementById("bossName").innerText = "No Boss Selected";
+    document.getElementById("bossHp").innerText = "0";
+    document.getElementById("bossMaxHp").innerText = "0";
+    document.getElementById("bossHpBar").style.width = "0%";
+    return;
+  }
+
+  const currentHp = boss.currentHp ?? boss.hp ?? 0;
+  const maxHp = boss.maxHp ?? 0;
+  const hpPercentage = boss.hpPercentage ?? ((currentHp / maxHp) * 100);
+
+  document.getElementById("bossName").innerText = boss.name;
+  document.getElementById("bossHp").innerText = currentHp;
+  document.getElementById("bossMaxHp").innerText = maxHp;
+  document.getElementById("bossHpBar").style.width = hpPercentage + "%";
+}
+
+async function attackBoss(value, reason) {
+
+    const token = localStorage.getItem("token");
+    const userId = localStorage.getItem("userId");
+
+    const response = await fetch(
+        `http://localhost:8080/boss/attack/${userId}`,
+        {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${token}`
+            },
+            body: JSON.stringify({
+                value: value,
+                reason: reason
+            })
+        }
+    );
+
+    const result = await response.json();
+
+    alert(result.message);
+
+    showXpPopup(Math.floor(value / 2));
+
+    await loadBossFromBackend();
+    await loadDashboardFromBackend();
+    await loadHistoryFromBackend();
+    await checkAchievements();
+}
+
+async function healBoss(value, reason) {
+
+    const token = localStorage.getItem("token");
+    const userId = localStorage.getItem("userId");
+
+    const response = await fetch(
+        `http://localhost:8080/boss/heal/${userId}`,
+        {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${token}`
+            },
+            body: JSON.stringify({
+                value: value,
+                reason: reason
+            })
+        }
+    );
+
+    const result = await response.json();
+
+    alert(result.message);
+
+    await loadBossFromBackend();
+    await loadHistoryFromBackend();
+}
+
+function renderDefeatedBosses() {
+  const list = document.getElementById("defeatedBossList");
+  list.innerHTML = "";
+
+  if (defeatedBosses.length === 0) {
+    list.innerHTML = "<p>No bosses defeated yet.</p>";
+    return;
+  }
+
+  defeatedBosses.slice().reverse().forEach(bossItem => {
+    const div = document.createElement("div");
+    div.className = "history-item";
+    div.innerHTML = `
+      <strong>${bossItem.name}</strong><br>
+      Reward: +${bossItem.rewardXp} XP<br>
+      <small>Defeated: ${bossItem.defeatedAt}</small>
+    `;
+    list.appendChild(div);
+  });
+
+  localStorage.setItem("defeatedBosses", JSON.stringify(defeatedBosses));
+}
+
+
+let rewards = [];
+
+let inventory = JSON.parse(localStorage.getItem("inventory")) || [];
+
+function addReward() {
+  const name = document.getElementById("rewardName").value.trim();
+  const cost = Number(document.getElementById("rewardCost").value);
+
+  if (!name || cost <= 0) {
+    alert("Enter valid reward name and XP cost.");
+    return;
+  }
+
+  rewards.push({
+    id: Date.now(),
+    name: name,
+    cost: cost
+  });
+
+  document.getElementById("rewardName").value = "";
+  document.getElementById("rewardCost").value = "";
+
+  updateUI();
+}
+
+function updateRankProgress(totalXp, currentRank) {
+
+  const rankRequirements = {
+    E: 500,
+    D: 1500,
+    C: 3500,
+    B: 7000,
+    A: 15000,
+    S: 30000,
+    SS: 50000
+  };
+
+  const nextRankMap = {
+    E: "D",
+    D: "C",
+    C: "B",
+    B: "A",
+    A: "S",
+    S: "SS",
+    SS: "Monarch"
+  };
+
+  const requiredXp =
+    rankRequirements[currentRank];
+
+  const progress =
+    Math.min(
+      (totalXp / requiredXp) * 100,
+      100
+    );
+
+  document.getElementById("currentRankCard")
+    .innerText = currentRank;
+
+  document.getElementById("nextRankCard")
+    .innerText =
+      nextRankMap[currentRank] || "MAX";
+
+  document.getElementById("rankProgressBar")
+    .style.width =
+      progress + "%";
+
+  document.getElementById("rankProgressText")
+    .innerText =
+      progress.toFixed(0) + "%";
+}
+
+function deleteReward(id) {
+  rewards = rewards.filter(r => r.id !== id);
+  updateUI();
+}
+
+function useInventoryItem(id) {
+  inventory = inventory.filter(item => item.id !== id);
+  updateUI();
+}
+
+function renderShop() {
+  const shopList = document.getElementById("shopList");
+  shopList.innerHTML = "";
+
+  if (!rewards || rewards.length === 0) {
+    shopList.innerHTML = "<p>No rewards found.</p>";
+    return;
+  }
+
+  rewards.forEach(reward => {
+    const div = document.createElement("div");
+    div.className = "shop-item";
+
+    div.innerHTML = `
+      <strong>${reward.name}</strong><br>
+      Cost: ${reward.cost} XP<br>
+      Status: ${reward.purchased ? "Purchased" : "Available"}
+      <br><br>
+      ${
+        reward.purchased
+          ? `<button class="success" disabled>Purchased</button>`
+          : `<button onclick="buyReward(${reward.id})">Buy</button>`
+      }
+    `;
+
+    shopList.appendChild(div);
+  });
+}
+
+function renderInventory() {
+  const inventoryList = document.getElementById("inventoryList");
+  inventoryList.innerHTML = "";
+
+  if (inventory.length === 0) {
+    inventoryList.innerHTML = "<p>No rewards purchased yet.</p>";
+    return;
+  }
+
+  inventory.slice().reverse().forEach(item => {
+    const div = document.createElement("div");
+    div.className = "inventory-item";
+
+    div.innerHTML = `
+      <strong>${item.name}</strong><br>
+      Bought for: ${item.cost} XP<br>
+      <small>${item.boughtAt}</small>
+      <br><br>
+      <button class="success" onclick="useInventoryItem(${item.id})">Use Reward</button>
+    `;
+
+    inventoryList.appendChild(div);
+  });
+
+  localStorage.setItem("inventory", JSON.stringify(inventory));
+}
+
+function showDashboard() {
+  document.getElementById("authSection").style.display = "none";
+  document.getElementById("dashboardSection").style.display = "block";
+}
+
+function showAuth() {
+  document.getElementById("authSection").style.display = "block";
+  document.getElementById("dashboardSection").style.display = "none";
+}
+
+let skills = [];
+async function checkAchievements() {
+
+  const oldUnlockedCount = achievementData
+  ? achievementData.achievements.filter(a => a.unlocked).length
+  : 0;
+
+  const token = localStorage.getItem("token");
+  const userId = localStorage.getItem("userId");
+  const response = await fetch(
+    `http://localhost:8080/achievements/check/${userId}`,
+    {
+      method: "PUT",
+      headers: {
+        "Authorization": `Bearer ${token}`
+      }
+    }
+  );
+
+  const result = await response.json();
+
+  
+  console.log("Achievement Check Response:", result);
+
+  
+  await loadAchievementsFromBackend();
+  const newUnlocked = achievementData.achievements.filter(a => a.unlocked);
+
+if (newUnlocked.length > oldUnlockedCount) {
+  showAchievement(newUnlocked[newUnlocked.length - 1].title);
+}
+}
+
+function updateRankStyle(rank) {
+  const badge = document.querySelector(".rank-badge");
+
+  badge.classList.remove(
+    "rank-e",
+    "rank-d",
+    "rank-c",
+    "rank-b",
+    "rank-a",
+    "rank-s",
+    "rank-ss",
+    "rank-monarch"
+  );
+
+  const rankClass = "rank-" + rank.toLowerCase();
+
+  badge.classList.add(rankClass);
+}
+
+let analyticsData = null;
+
+function renderAnalytics() {
+
+    if (!analyticsData) return;
+
+    document.getElementById("weeklyXp").innerText =
+        analyticsData.weeklyXp;
+
+    document.getElementById("totalActions").innerText =
+        analyticsData.totalActions;
+
+    document.getElementById("penaltyCount").innerText =
+        analyticsData.penaltyCount;
+
+    document.getElementById("completionRate").innerText =
+        analyticsData.completionRate + "%";
+
+    document.getElementById("bestDay").innerText =
+        analyticsData.bestDay;
+}
+
+function getDailyXpMap() {
+  const dailyXp = {};
+
+  history.forEach(item => {
+    const rawDate = item.createdAt || item.date;
+    const date = new Date(rawDate);
+
+    if (isNaN(date)) return;
+
+    const key = date.toLocaleDateString();
+
+    const xpText = item.xpText || "0";
+
+    // Only count real XP values
+    if (xpText.includes("Boss HP")) return;
+
+    const match = xpText.match(/[+-]?\d+/);
+
+    if (!match) return;
+
+    const xpValue = Number(match[0]);
+
+    if (!dailyXp[key]) {
+      dailyXp[key] = 0;
+    }
+
+    dailyXp[key] += xpValue;
+  });
+
+  return dailyXp;
+}
+
+function logoutUser() {
+  localStorage.removeItem("token");
+  localStorage.removeItem("userId");
+  showAuth();
+}
+
+function updateGoalProgress(totalXp) {
+
+    const targetXp = 10000;
+
+    const progress =
+        Math.min(
+            (totalXp / targetXp) * 100,
+            100
+        );
+
+    document.getElementById(
+        "goalProgressBar"
+    ).style.width =
+        progress + "%";
+
+    document.getElementById(
+        "goalProgressText"
+    ).innerText =
+        progress.toFixed(0) + "%";
+}
+
+function renderXpChart() {
+  const canvas = document.getElementById("xpChart");
+  if (!canvas) return;
+
+  const ctx = canvas.getContext("2d");
+
+  const parentWidth = canvas.parentElement.clientWidth;
+  canvas.width = parentWidth - 40;
+  canvas.height = 220;
+
+  const dailyXp = getDailyXpMap();
+  const labels = [];
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date();
+    d.setDate(d.getDate() - i);
+
+    labels.push(d.toLocaleDateString());
+}
+  const values = labels.map(label => dailyXp[label] || 0);
+
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  if (labels.length === 0) {
+    ctx.fillStyle = "#cbd5e1";
+    ctx.font = "16px Arial";
+    ctx.fillText("No XP data yet", 20, 40);
+    return;
+  }
+
+  const maxValue = Math.max(...values, 100);
+  const barGap = 16;
+  const barWidth = (canvas.width - barGap * (values.length + 1)) / values.length;
+
+  values.forEach((value, index) => {
+    const barHeight = Math.max((value / maxValue) * 140, 6);
+    const x = barGap + index * (barWidth + barGap);
+    const y = canvas.height - barHeight - 40;
+
+    ctx.fillStyle = "#38bdf8";
+    ctx.fillRect(x, y, barWidth, barHeight);
+
+    ctx.fillStyle = "#e2e8f0";
+    ctx.font = "12px Arial";
+    ctx.fillText(value + " XP", x, y - 8);
+
+    ctx.fillStyle = "#94a3b8";
+    ctx.font = "11px Arial";
+    ctx.fillText(labels[index], x, canvas.height - 14);
+  });
+}
+
+async function addSkillXp(skillName, points) {
+  const token = localStorage.getItem("token");
+
+  const skill = skills.find(
+    s => s.name.toLowerCase() === skillName.toLowerCase()
+  );
+
+  if (!skill) {
+    alert("Skill not found in backend. Create it first in Postman.");
+    return;
+  }
+
+  const response = await fetch(
+    `http://localhost:8080/skills/${skill.id}/train`,
+    {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${token}`
+      },
+      body: JSON.stringify({
+        xp: points,
+        reason: skillName + " training"
+      })
+    }
+  );
+
+  if (!response.ok) {
+    const errorText = await response.text();
+    alert("Skill training failed: " + errorText);
+    return;
+  }
+
+  const result = await response.json();
+
+  alert(result.message);
+
+  await loadSkillsFromBackend();
+  await loadDashboardFromBackend();
+  await loadHistoryFromBackend();
+  await checkAchievements();
+}
+
+function renderHeatmap() {
+  const heatmap = document.getElementById("heatmap");
+  if (!heatmap) return;
+
+  heatmap.innerHTML = "";
+
+  const dailyXp = getDailyXpMap();
+
+  for (let i = 29; i >= 0; i--) {
+    const date = new Date();
+    date.setDate(date.getDate() - i);
+
+    const key = date.toLocaleDateString();
+    const xp = dailyXp[key] || 0;
+
+    const div = document.createElement("div");
+    div.className = "heat-day";
+
+    if (xp > 0 && xp < 100) div.classList.add("heat-low");
+    if (xp >= 100 && xp < 300) div.classList.add("heat-mid");
+    if (xp >= 300) div.classList.add("heat-high");
+
+    div.innerHTML = `
+      <strong>${date.getDate()}</strong><br>
+      ${xp} XP
+    `;
+
+    heatmap.appendChild(div);
+  }
+}
+
+function renderVisuals() {
+  renderXpChart();
+  renderHeatmap();
+}
+
+let dailySummaries = [];
+let lastActiveDate = localStorage.getItem("lastActiveDate") || getTodayKey();
+
+function getTodayKey() {
+  return new Date().toLocaleDateString();
+}
+
+function checkDailyReset() {
+  const today = getTodayKey();
+
+  if (lastActiveDate !== today) {
+    dailySummaries.push({
+      date: lastActiveDate,
+      xp: todayXp,
+      completed: quests.filter(q => q.completed && q.type !== "penalty").length,
+      penalties: quests.filter(q => q.completed && q.type === "penalty").length,
+      wins: localStorage.getItem("wins") || "",
+      lessons: localStorage.getItem("lessons") || ""
+    });
+
+    quests = quests.map(q => {
+      return { ...q, completed: false };
+    });
+
+    todayXp = 0;
+    localStorage.setItem("wins", "");
+    localStorage.setItem("lessons", "");
+
+    lastActiveDate = today;
+
+    history.push({
+      name: "Auto Daily Reset",
+      action: "New Day Started",
+      xpText: "0",
+      date: new Date().toLocaleString()
+    });
+  }
+
+  localStorage.setItem("lastActiveDate", lastActiveDate);
+  localStorage.setItem("dailySummaries", JSON.stringify(dailySummaries));
+}
+
+function renderDailySummaries() {
+
+    const summaryList =
+        document.getElementById("dailySummaryList");
+
+    summaryList.innerHTML = "";
+
+    dailySummaries.forEach(summary => {
+
+        summaryList.innerHTML += `
+            <div class="summary-card">
+
+                <h4>${summary.summaryDate}</h4>
+
+                <p>
+                    XP Earned:
+                    ${summary.totalXpEarned}
+                </p>
+
+                <p>
+                    Wins:
+                    ${summary.wins}
+                </p>
+
+                <p>
+                    Lessons:
+                    ${summary.lessons}
+                </p>
+
+            </div>
+        `;
+    });
+    calculateStreak();
+}
+
+    
+     function updateUI() {
+  loadAllModules();
+}
+
+    function showAchievement(title) {
+
+    const popup =
+        document.getElementById("achievementPopup");
+
+    document.getElementById("achievementTitle")
+        .innerText = title;
+
+    popup.classList.add("show");
+
+    setTimeout(() => {
+
+        popup.classList.remove("show");
+
+    }, 2500);
+}
+
+function renderSkillRadarChart() {
+  const canvas = document.getElementById("skillRadarChart");
+  if (!canvas || !skills || skills.length === 0) return;
+
+  const ctx = canvas.getContext("2d");
+
+  canvas.width = canvas.parentElement.clientWidth - 40;
+  canvas.height = 260;
+
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  const centerX = canvas.width / 2;
+  const centerY = canvas.height / 2;
+  const radius = 85;
+
+  const names = ["Java", "DSA", "Fitness", "Money", "Discipline", "Communication"];
+
+  const skillMap = {};
+  skills.forEach(skill => {
+    skillMap[skill.name.toLowerCase()] = skill.levelNo;
+  });
+
+  const values = names.map(name =>
+    skillMap[name.toLowerCase()] || 1
+  );
+
+  const maxLevel = Math.max(...values, 5);
+
+  for (let ring = 1; ring <= 5; ring++) {
+    ctx.beginPath();
+
+    names.forEach((_, index) => {
+      const angle = (Math.PI * 2 * index) / names.length - Math.PI / 2;
+      const r = (radius * ring) / 5;
+      const x = centerX + Math.cos(angle) * r;
+      const y = centerY + Math.sin(angle) * r;
+
+      if (index === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    });
+
+    ctx.closePath();
+    ctx.strokeStyle = "rgba(56,189,248,0.18)";
+    ctx.stroke();
+  }
+
+  ctx.beginPath();
+
+  values.forEach((value, index) => {
+    const angle = (Math.PI * 2 * index) / names.length - Math.PI / 2;
+    const r = (value / maxLevel) * radius;
+    const x = centerX + Math.cos(angle) * r;
+    const y = centerY + Math.sin(angle) * r;
+
+    if (index === 0) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  });
+
+  ctx.closePath();
+  ctx.fillStyle = "rgba(56,189,248,0.22)";
+  ctx.fill();
+  ctx.strokeStyle = "#38bdf8";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  names.forEach((name, index) => {
+    const angle = (Math.PI * 2 * index) / names.length - Math.PI / 2;
+    const x = centerX + Math.cos(angle) * (radius + 25);
+    const y = centerY + Math.sin(angle) * (radius + 25);
+
+    ctx.fillStyle = "#cbd5e1";
+    ctx.font = "12px Arial";
+    ctx.textAlign = "center";
+    ctx.fillText(name, x, y);
+  });
+}
+
+function showXpPopup(xp) {
+
+    const popup =
+        document.getElementById("xpPopup");
+
+    popup.innerText =
+        "+" + xp + " XP";
+
+    popup.classList.add("show");
+
+    setTimeout(() => {
+
+        popup.classList.remove("show");
+
+    }, 1500);
+}
+
+    async function completeQuest(id) {
+
+    const token = localStorage.getItem("token");
+
+    const response = await fetch(
+        `http://localhost:8080/quests/${id}/complete`,
+        {
+            method: "PUT",
+            headers: {
+                "Authorization": `Bearer ${token}`
+            }
+        }
+    );
+
+    const result = await response.json();
+    console.log(result);
+    alert(result.message);
+
+    const completedQuest = quests.find(q => q.id === id);
+
+    if (completedQuest && completedQuest.type !== "penalty") {
+      showXpPopup(completedQuest.xp);
+    }
+    loadQuestsFromBackend();
+    loadDashboardFromBackend();
+    loadHistoryFromBackend();
+}
+
+    async function loadQuestsFromBackend() {
+  const token = localStorage.getItem("token");
+  const userId = localStorage.getItem("userId");
+
+  const response = await fetch(`http://localhost:8080/quests/user/${userId}`, {
+    headers: {
+      "Authorization": `Bearer ${token}`
+    }
+  });
+
+  if (!response.ok) {
+    const errorText = await response.text();
+    alert("Quest loading failed: " + errorText);
+    return;
+  }
+
+  const result = await response.json();
+  console.log(result);
+  quests = result.data;
+  renderQuests();
+}
+
+async function loadDashboardFromBackend() {
+  const token = localStorage.getItem("token");
+  const userId = localStorage.getItem("userId");
+
+  const response = await fetch(`http://localhost:8080/dashboard/${userId}`, {
+    headers: {
+      "Authorization": `Bearer ${token}`
+    }
+  });
+
+  const result = await response.json();
+  const dashboard = result.data;
+
+  document.getElementById("totalXp").innerText = dashboard.totalXp;
+  document.getElementById("todayXp").innerText = dashboard.todayXp;
+  document.getElementById("level").innerText = dashboard.levelNo;
+  document.getElementById("rank").innerText = dashboard.rankName;
+  updateRankStyle(dashboard.rankName);
+  updateRankProgress(
+  dashboard.totalXp,
+  dashboard.rankName );
+  updateGoalProgress(
+    dashboard.totalXp
+);
+  document.getElementById("hunterRank").innerText = dashboard.rankName;
+  document.getElementById("hunterLevel").innerText = dashboard.levelNo;
+  document.getElementById("hunterXp").innerText = dashboard.totalXp;
+  document.getElementById("completedCount").innerText = dashboard.completedQuests;
+
+  document.getElementById("xpFill").style.width =
+    ((dashboard.totalXp % 500) / 500) * 100 + "%";
+}
+
+
+
+
+async function registerUser() {
+  const name = document.getElementById("registerName").value;
+  const email = document.getElementById("registerEmail").value;
+  const password = document.getElementById("registerPassword").value;
+
+  const response = await fetch("http://localhost:8080/auth/register", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({ name, email, password })
+  });
+
+  const result = await response.json();
+  alert(result.message);
+}
+async function loginUser() {
+  const email = document.getElementById("loginEmail").value;
+  const password = document.getElementById("loginPassword").value;
+
+  const response = await fetch("http://localhost:8080/auth/login", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({ email, password })
+  });
+
+  const result = await response.json();
+
+  if (!result.success) {
+    alert(result.message);
+    return;
+  }
+
+  localStorage.setItem("token", result.data.token);
+  localStorage.setItem("userId", result.data.userId);
+
+  showDashboard();
+  loadAllModules();
+  alert("Login successful");
+}
+
+function logoutUser() {
+
+    localStorage.clear();
+
+    showAuth();
+
+    location.reload();
+}
+
+
+
+  async function loadHistoryFromBackend() {
+  const token = localStorage.getItem("token");
+  const userId = localStorage.getItem("userId");
+
+  const response = await fetch(
+    `http://localhost:8080/history/user/${userId}`,
+    {
+      headers: {
+        "Authorization": `Bearer ${token}`
+      }
+    }
+  );
+
+  if (!response.ok) {
+    const errorText = await response.text();
+    alert("History loading failed: " + errorText);
+    return;
+  }
+
+  const result = await response.json();
+
+  console.log("History Backend Response:", result);
+
+  history = result.data;
+
+  renderHistory();
+  renderVisuals();
+}
+async function loadDailySummariesFromBackend() {
+
+    const token = localStorage.getItem("token");
+    const userId = localStorage.getItem("userId");
+
+    const response = await fetch(
+        `http://localhost:8080/daily/summary/${userId}`,
+        {
+            headers: {
+                "Authorization": `Bearer ${token}`
+            }
+        }
+    );
+
+    if (!response.ok) {
+        const errorText = await response.text();
+        alert("Daily Summary loading failed: " + errorText);
+        return;
+    }
+
+    const result = await response.json();
+
+    dailySummaries = result.data;
+
+    renderDailySummaries();
+}
+  async function loadSkillsFromBackend() {
+  const token = localStorage.getItem("token");
+  const userId = localStorage.getItem("userId");
+
+  const response = await fetch(
+    `http://localhost:8080/skills/user/${userId}`,
+    {
+      headers: {
+        "Authorization": `Bearer ${token}`
+      }
+    }
+  );
+
+  if (!response.ok) {
+    const errorText = await response.text();
+    alert("Skills loading failed: " + errorText);
+    return;
+  }
+
+  const result = await response.json();
+
+  console.log("Skills Backend Response:", result);
+
+  skills = result.data;
+
+  renderSkills();
+  renderSkillRadarChart();
+}
+
+async function loadBossFromBackend() {
+
+    const token = localStorage.getItem("token");
+    const userId = localStorage.getItem("userId");
+
+    const response = await fetch(
+        `http://localhost:8080/boss/active/${userId}`,
+        {
+            headers: {
+                "Authorization": `Bearer ${token}`
+            }
+        }
+    );
+
+    if (!response.ok) {
+        console.log("No active boss");
+        return;
+    }
+
+    const result = await response.json();
+
+    boss = result.data;
+
+    renderBoss();
+}
+
+async function loadRewardsFromBackend() {
+  const token = localStorage.getItem("token");
+  const userId = localStorage.getItem("userId");
+
+  const response = await fetch(
+    `http://localhost:8080/rewards/user/${userId}`,
+    {
+      headers: {
+        "Authorization": `Bearer ${token}`
+      }
+    }
+  );
+
+  if (!response.ok) {
+    const errorText = await response.text();
+    alert("Rewards loading failed: " + errorText);
+    return;
+  }
+
+  const result = await response.json();
+
+  console.log("Rewards Backend Response:", result);
+
+  rewards = result.data;
+
+  renderShop();
+}
+
+async function loadAchievementsFromBackend() {
+
+    const token = localStorage.getItem("token");
+    const userId = localStorage.getItem("userId");
+
+    const response = await fetch(
+        `http://localhost:8080/achievements/user/${userId}`,
+        {
+            headers: {
+                "Authorization": `Bearer ${token}`
+            }
+        }
+    );
+
+    if (!response.ok) {
+        const errorText = await response.text();
+        alert("Achievement loading failed: " + errorText);
+        return;
+    }
+
+    const result = await response.json();
+
+    achievementData = result.data;
+
+    renderAchievements();
+}
+
+function renderAchievements() {
+  const achievementList = document.getElementById("achievementList");
+  achievementList.innerHTML = "";
+
+  if (!achievementData || !achievementData.achievements) {
+    achievementList.innerHTML = "<p>No achievements found.</p>";
+    return;
+  }
+
+  document.getElementById("currentTitle").innerText =
+    achievementData.currentTitle || "E-Class Hunter";
+
+  document.getElementById("hunterTitle").innerText =
+    achievementData.currentTitle || "No Title";
+  
+  achievementData.achievements.forEach(a => {
+    const div = document.createElement("div");
+    div.className = "achievement " + (a.unlocked ? "unlocked" : "locked");
+
+    div.innerHTML = `
+      <strong>${a.unlocked ? "✅" : "🔒"} ${a.title}</strong><br>
+      <small>${a.conditionText}</small>
+    `;
+
+    achievementList.appendChild(div);
+  });
+}
+
+async function checkAchievements() {
+
+    const token = localStorage.getItem("token");
+    const userId = localStorage.getItem("userId");
+
+    await fetch(
+        `http://localhost:8080/achievements/check/${userId}`,
+        {
+            method: "PUT",
+            headers: {
+                "Authorization": `Bearer ${token}`
+            }
+        }
+    );
+
+    await loadAchievementsFromBackend();
+}
+
+function renderRewards() {
+
+    const rewardList =
+        document.getElementById("rewardList");
+
+    rewardList.innerHTML = "";
+
+    rewards.forEach(reward => {
+
+        rewardList.innerHTML += `
+            <div class="reward-card">
+
+                <h4>${reward.name}</h4>
+
+                <p>Cost XP: ${reward.costXp}</p>
+
+                <button onclick="buyReward(${reward.id})">
+                    Buy Reward
+                </button>
+
+            </div>
+        `;
+    });
+}
+
+async function buyReward(rewardId) {
+
+    const token = localStorage.getItem("token");
+
+    const response = await fetch(
+        `http://localhost:8080/rewards/${rewardId}/buy`,
+        {
+            method: "PUT",
+            headers: {
+                "Authorization": `Bearer ${token}`
+            }
+        }
+    );
+
+    const result = await response.json();
+
+    alert(result.message);
+
+    await loadRewardsFromBackend();
+    await loadDashboardFromBackend();
+    await loadHistoryFromBackend();
+    await checkAchievements();
+}
+
+async function loadAnalyticsFromBackend() {
+
+    const token = localStorage.getItem("token");
+    const userId = localStorage.getItem("userId");
+
+    const response = await fetch(
+        `http://localhost:8080/analytics/user/${userId}`,
+        {
+            headers: {
+                "Authorization": `Bearer ${token}`
+            }
+        }
+    );
+
+    if (!response.ok) {
+        const errorText = await response.text();
+        alert("Analytics loading failed: " + errorText);
+        return;
+    }
+
+    const result = await response.json();
+
+    console.log("Analytics:", result);
+
+    analyticsData = result.data;
+
+    renderAnalytics();
+}
+
+async function addSkillXp(skillName, points) {
+  const token = localStorage.getItem("token");
+
+  const skill = skills.find(
+    s => s.name.toLowerCase() === skillName.toLowerCase()
+  );
+
+  if (!skill) {
+    alert("Skill not found in backend. Create it first in Postman.");
+    return;
+  }
+
+  const response = await fetch(
+    `http://localhost:8080/skills/${skill.id}/train`,
+    {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${token}`
+      },
+      body: JSON.stringify({
+        xp: points,
+        reason: skillName + " training"
+      })
+    }
+  );
+
+  if (!response.ok) {
+    const errorText = await response.text();
+    alert("Skill training failed: " + errorText);
+    return;
+  }
+
+  const result = await response.json();
+
+  alert(result.message);
+
+  showXpPopup(points);
+  await loadSkillsFromBackend();
+  await loadDashboardFromBackend();
+  await loadHistoryFromBackend();
+}
+
+
+   async function addQuest() {
+
+    const token = localStorage.getItem("token");
+    const userId = localStorage.getItem("userId");
+
+    const name = document.getElementById("questName").value.trim();
+    const xp = Number(document.getElementById("questXp").value);
+    const type = document.getElementById("questType").value;
+
+    if (!name || xp <= 0) {
+        alert("Enter valid quest name and XP.");
+        return;
+    }
+
+    const response = await fetch(
+        "http://localhost:8080/quests",
+        {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${token}`
+            },
+            body: JSON.stringify({
+                userId: Number(userId),
+                name: name,
+                xp: xp,
+                type: type
+            })
+        }
+    );
+
+    const result = await response.json();
+    console.log(result);
+    alert(result.message);
+
+    document.getElementById("questName").value = "";
+    document.getElementById("questXp").value = "";
+    document.getElementById("questType").value = "main";
+
+    loadQuestsFromBackend();
+}
+
+    async function deleteQuest(id) {
+
+    const token = localStorage.getItem("token");
+
+    const response = await fetch(
+        `http://localhost:8080/quests/${id}`,
+        {
+            method: "DELETE",
+            headers: {
+                "Authorization": `Bearer ${token}`
+            }
+        }
+    );
+
+    const result = await response.json();
+    console.log(result);
+    alert(result.message);
+
+    loadQuestsFromBackend();
+}
+
+    function resetAll() {
+      if (confirm("Reset complete Solo Leveling System?")) {
+        localStorage.clear();
+        location.reload();
+      }
+    }
+
+    function loadAllModules() {
+  loadDashboardFromBackend();
+  loadQuestsFromBackend();
+  loadHistoryFromBackend();
+  loadSkillsFromBackend();
+  loadBossFromBackend();
+  loadRewardsFromBackend();
+  loadAchievementsFromBackend();
+  loadAnalyticsFromBackend();
+  loadDailySummariesFromBackend();
+}
+
+if (localStorage.getItem("token") && localStorage.getItem("userId")) {
+  showDashboard();
+  loadAllModules();
+} else {
+  showAuth();
+}
+
+  </script>
+<div id="achievementPopup" class="achievement-popup">
+    <h2>🏆 Achievement Unlocked</h2>
+    <h3 id="achievementTitle"></h3>
+</div>
+
+<div id="xpPopup" class="xp-popup">
+    +50 XP
+</div>
+</body>
+</html>
